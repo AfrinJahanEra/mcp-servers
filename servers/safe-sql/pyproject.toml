@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "safe-sql-mcp"
+version = "0.1.0"
+description = "MCP server: read-only SQL for AI tools over the tables a policy file allows, with hidden columns and PII redaction."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [{ name = "MagoByte" }]
+keywords = ["mcp", "model-context-protocol", "sql", "postgres", "sqlite", "text-to-sql", "security"]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Database"]
+dependencies = ["mcp>=2.3,<3", "sqlglot>=26"]
+
+[project.optional-dependencies]
+postgres = ["asyncpg>=0.29"]
+test = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6"]
+
+[project.scripts]
+safe-sql-mcp = "safe_sql_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/safe_sql_mcp"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

@@ -1,0 +1,23 @@
+# An example policy for safe-sql-mcp. Only these tables can be read; the hidden columns can never be selected,
+# filtered on or joined on. Point SAFE_SQL_DATABASE_URL at the database; never put the URL in this file.
+dialect = "postgres"
+max_rows = 200
+timeout_seconds = 10
+
+[redact]
+emails = true
+phone_numbers = true
+
+[[tables]]
+name = "public.sites"
+description = "Lakes and wetlands being monitored"
+
+[[tables]]
+name = "public.tasks"
+description = "Clean-up and repair work at each site"
+hidden_columns = ["description"]
+
+[[tables]]
+name = "public.community_reports"
+description = "Problems residents reported"
+hidden_columns = ["reporter_name", "reporter_email", "reporter_contact", "latitude", "longitude", "description"]

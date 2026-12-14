@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ics-calendar-mcp"
+version = "0.1.0"
+description = "MCP server: make .ics calendar invitations and Google Calendar links in any time zone, and read .ics files."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [{ name = "MagoByte" }]
+keywords = ["mcp", "model-context-protocol", "icalendar", "ics", "calendar"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Office/Business :: Scheduling",
+]
+dependencies = [
+  "mcp>=2.3,<3",
+  "tzdata>=2024.1", # IANA time zones on Windows, which has no system copy
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6"]
+
+[project.scripts]
+ics-calendar-mcp = "ics_calendar_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ics_calendar_mcp"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "water-sat-mcp"
+version = "0.1.0"
+description = "MCP server: open water inside any outline from Sentinel-2 (NDWI), with uncertainty, image quality and honest comparisons between dates."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [{ name = "MagoByte" }]
+keywords = ["mcp", "model-context-protocol", "sentinel-2", "ndwi", "water", "remote-sensing", "stac"]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: GIS"]
+dependencies = [
+  "mcp>=2.3,<3",
+  "httpx>=0.27",
+  "numpy>=1.26",
+  "shapely>=2.0",
+  "pyproj>=3.6",
+  "rasterio>=1.3",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6"]
+
+[project.scripts]
+water-sat-mcp = "water_sat_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/water_sat_mcp"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
